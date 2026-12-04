@@ -1,0 +1,40 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build and publish on the VPS
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          APP_PATH: ${{ secrets.VPS_APP_PATH }}
+          WEB_ROOT: ${{ secrets.VPS_WEB_ROOT }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          envs: APP_PATH,WEB_ROOT
+          script: |
+            set -e
+            cd "$APP_PATH"
+            git fetch origin main
+            git reset --hard origin/main
+            cd CV
+            npm ci
+            npm run build
+            if [ -n "$WEB_ROOT" ]; then
+              mkdir -p "$WEB_ROOT"
+              rm -rf "${WEB_ROOT:?}"/*
+              cp -r dist/. "$WEB_ROOT"/
+            fi
+            echo "Deploy OK"
