@@ -38,9 +38,17 @@ export const profile = {
 
 export const experiences: Experience[] = [
   {
-    period: '07/2023 — aujourd’hui',
+    period: '10/2026 — aujourd’hui',
+    title: 'Support informatique',
+    company: 'Guarani (prestation chez Bleu)',
+    category: 'it',
+    location: 'Cesson-Sévigné',
+    bullets: ['Reporting', 'Support utilisateurs'],
+  },
+  {
+    period: '07/2023 — 09/2026',
     title: 'Pause professionnelle',
-    company: 'Raison médicale, reprise en cours',
+    company: 'Raison médicale',
     category: 'it',
     bullets: [
       'Réalisation de projets personnels',
